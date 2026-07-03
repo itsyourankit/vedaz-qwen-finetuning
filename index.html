@@ -1,13 +1,645 @@
-<section>
-  <div class="container">
-    <div class="section-head">
-      <h2>📂 Project Structure</h2>
-      <p>
-        Repository organization for training, configuration, dataset and model outputs.
-      </p>
-    </div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vedaz Qwen Fine-Tuning Project | Ankit</title>
+  <meta name="description" content="Vedaz Qwen Fine-Tuning Project - Qwen/Qwen2.5 fine-tuning using LoRA for Vedaz AI internship assessment." />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-soft: #121933;
+      --card: rgba(255,255,255,0.06);
+      --card-border: rgba(255,255,255,0.12);
+      --text: #e8eefc;
+      --muted: #b7c3e0;
+      --accent: #7c9cff;
+      --accent-2: #6be6c1;
+      --shadow: 0 10px 35px rgba(0,0,0,0.35);
+      --radius: 20px;
+      --maxw: 1150px;
+    }
 
-    <div class="codebox">
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(124,156,255,0.22), transparent 30%),
+        radial-gradient(circle at top right, rgba(107,230,193,0.14), transparent 28%),
+        linear-gradient(180deg, #09101f 0%, #0b1020 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(var(--maxw), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    /* Navbar */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      background: rgba(11, 16, 32, 0.72);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      gap: 18px;
+    }
+
+    .brand {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #0b1020;
+      font-size: 1.1rem;
+      box-shadow: var(--shadow);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      color: white;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 78px 0 50px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(124,156,255,0.12);
+      border: 1px solid rgba(124,156,255,0.22);
+      color: #d6e2ff;
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.4vw, 4rem);
+      line-height: 1.05;
+      margin-bottom: 18px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 720px;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 18px;
+      border-radius: 14px;
+      font-weight: 700;
+      transition: 0.25s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #8d7cff);
+      color: white;
+      box-shadow: var(--shadow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.05);
+      border-color: rgba(255,255,255,0.12);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.08);
+      transform: translateY(-2px);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tag {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: #d8e4ff;
+      font-size: 0.88rem;
+    }
+
+    /* Hero side card */
+    .glass {
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+
+    .hero-card {
+      padding: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      right: -50px;
+      top: -50px;
+      background: radial-gradient(circle, rgba(124,156,255,0.32), transparent 65%);
+      pointer-events: none;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .stat {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .stat h3 {
+      font-size: 1.45rem;
+      margin-bottom: 4px;
+    }
+
+    .stat p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Section base */
+    section {
+      padding: 28px 0 12px;
+    }
+
+    .section-head {
+      margin-bottom: 18px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.55rem, 3vw, 2.2rem);
+      margin-bottom: 8px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      max-width: 780px;
+    }
+
+    /* Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+    }
+
+    .card p, .card li {
+      color: var(--muted);
+      font-size: 0.97rem;
+    }
+
+    .icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(124,156,255,0.18), rgba(107,230,193,0.18));
+      border: 1px solid rgba(255,255,255,0.1);
+      font-size: 1.25rem;
+      margin-bottom: 14px;
+    }
+
+    /* Project structure / code blocks */
+    .codebox {
+      background: #0a1123;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 18px;
+      padding: 18px;
+      overflow-x: auto;
+      color: #dce8ff;
+    }
+
+    .codebox pre {
+      margin: 0;
+      white-space: pre-wrap;
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    .codebox code {
+      display: block;
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    th, td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    th {
+      background: rgba(255,255,255,0.06);
+      color: #f4f7ff;
+      font-size: 0.96rem;
+    }
+
+    td {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Steps */
+    .steps {
+      display: grid;
+      gap: 14px;
+    }
+
+    .step {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .step-num {
+      min-width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #09101f;
+    }
+
+    .step h4 {
+      margin-bottom: 4px;
+    }
+
+    .step p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Footer */
+    footer {
+      padding: 44px 0 60px;
+      color: var(--muted);
+    }
+
+    .footer-card {
+      padding: 24px;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .small {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .highlight {
+      color: white;
+      font-weight: 700;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hero-grid,
+      .grid-3,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 56px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .nav-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .stat-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .container {
+        width: min(var(--maxw), calc(100% - 20px));
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="brand-badge">🔮</div>
+        <span>Vedaz Qwen Fine-Tuning</span>
+      </div>
+      <div class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#features">Features</a>
+        <a href="#training">Training</a>
+        <a href="#deployment">Deployment</a>
+        <a href="#author">Author</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">✨ Vedaz AI Internship Assessment Project</div>
+        <h1>
+          Fine-tuning <span style="color: var(--accent);">Qwen/Qwen2.5</span> for
+          compassionate astrology conversations
+        </h1>
+        <p>
+          A full fine-tuning pipeline built for <b>Vedaz AI</b> using
+          <b>LoRA + Hugging Face Transformers + TRL + PEFT</b>, trained on
+          Vedaz astrology chat data and tested on real-life conversational prompts.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/itsyourankit/vedaz-qwen-finetuning" target="_blank">
+            View GitHub Repo
+          </a>
+          <a class="btn btn-secondary" href="#training">
+            Explore Training Details
+          </a>
+        </div>
+
+        <div class="tag-row">
+          <span class="tag">Python</span>
+          <span class="tag">PyTorch</span>
+          <span class="tag">Transformers</span>
+          <span class="tag">TRL</span>
+          <span class="tag">PEFT / LoRA</span>
+          <span class="tag">Google Colab</span>
+          <span class="tag">Qwen</span>
+        </div>
+      </div>
+
+      <div class="glass hero-card">
+        <h2 style="margin-bottom: 8px;">Project Snapshot</h2>
+        <p style="color: var(--muted);">
+          End-to-end workflow covering dataset formatting, model fine-tuning,
+          inference testing, and deployment planning with vLLM.
+        </p>
+
+        <div class="stat-grid">
+          <div class="stat">
+            <h3>Qwen</h3>
+            <p>Base model family used for fine-tuning</p>
+          </div>
+          <div class="stat">
+            <h3>LoRA</h3>
+            <p>Parameter-efficient training approach</p>
+          </div>
+          <div class="stat">
+            <h3>Colab T4</h3>
+            <p>GPU environment used for training</p>
+          </div>
+          <div class="stat">
+            <h3>Vedaz</h3>
+            <p>Astrology conversation use-case focus</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- OVERVIEW -->
+  <section id="overview">
+    <div class="container">
+      <div class="section-head">
+        <h2>📌 Project Overview</h2>
+        <p>
+          This project was created as part of the <b>Vedaz AI Internship Assessment</b>.
+          The goal was to fine-tune a Qwen/Qwen2.5 instruction model on a Vedaz astrology
+          conversation dataset so the assistant can respond with a balanced, helpful,
+          and non-fatalistic tone.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon">🎯</div>
+          <h3>Objective</h3>
+          <p>
+            Adapt a general-purpose instruction model into a Vedaz-style conversational
+            assistant focused on Vedic astrology guidance.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="icon">🧠</div>
+          <h3>Approach</h3>
+          <p>
+            Use LoRA-based supervised fine-tuning with Hugging Face Transformers,
+            TRL and PEFT to efficiently train the model.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="icon">🚀</div>
+          <h3>Outcome</h3>
+          <p>
+            A working fine-tuning pipeline with model training, inference testing,
+            and a deployment path using vLLM on a VPS.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="container">
+      <div class="section-head">
+        <h2>🚀 Highlights</h2>
+        <p>
+          Core deliverables completed during the project workflow.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>What was built</h3>
+          <ul style="padding-left: 18px; margin-top: 10px;">
+            <li>Fine-tuned Qwen/Qwen2.5 model</li>
+            <li>LoRA-based SFT training pipeline</li>
+            <li>Google Colab training setup</li>
+            <li>Real-life user query inference testing</li>
+            <li>GitHub project repository and documentation</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Key technologies</h3>
+          <ul style="padding-left: 18px; margin-top: 10px;">
+            <li>Python + PyTorch</li>
+            <li>Hugging Face Transformers</li>
+            <li>TRL (SFTTrainer)</li>
+            <li>PEFT / LoRA</li>
+            <li>Google Colab + Tesla T4</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRUCTURE -->
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <h2>📂 Project Structure</h2>
+        <p>
+          Repository organization for training, configuration, dataset and model outputs.
+        </p>
+      </div>
+
+      <div class="codebox">
 <pre><code>VEDAZ-QWEN/
 ├── configs/
 │   └── training_config.py
@@ -19,6 +651,300 @@
 │   └── final_model/
 ├── requirements.txt
 └── README.md</code></pre>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
+
+  <!-- TRAINING -->
+  <section id="training">
+    <div class="container">
+      <div class="section-head">
+        <h2>📊 Training Summary</h2>
+        <p>
+          Fine-tuning was executed on Google Colab with a Tesla T4 GPU using a LoRA-based
+          supervised fine-tuning setup.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <tr>
+            <th>Parameter</th>
+            <th>Value</th>
+          </tr>
+          <tr>
+            <td>Base Model</td>
+            <td>Qwen / Qwen2.5</td>
+          </tr>
+          <tr>
+            <td>Training Method</td>
+            <td>LoRA Fine-Tuning</td>
+          </tr>
+          <tr>
+            <td>Framework</td>
+            <td>Transformers + TRL + PEFT</td>
+          </tr>
+          <tr>
+            <td>Platform</td>
+            <td>Google Colab</td>
+          </tr>
+          <tr>
+            <td>GPU</td>
+            <td>Tesla T4</td>
+          </tr>
+          <tr>
+            <td>Dataset</td>
+            <td>Vedaz formatted astrology conversations</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKFLOW -->
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <h2>⚙️ Workflow</h2>
+        <p>
+          High-level flow followed during the assignment.
+        </p>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div>
+            <h4>Dataset preparation</h4>
+            <p>
+              Convert Vedaz conversations into a model-friendly instruction/chat format
+              suitable for supervised fine-tuning.
+            </p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">2</div>
+          <div>
+            <h4>Training setup</h4>
+            <p>
+              Configure the tokenizer, model loading, LoRA parameters, training arguments,
+              and TRL SFTTrainer pipeline.
+            </p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">3</div>
+          <div>
+            <h4>Model training on Colab</h4>
+            <p>
+              Train the model using a GPU-backed Colab runtime and save the final outputs
+              to the project directory.
+            </p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">4</div>
+          <div>
+            <h4>Inference & testing</h4>
+            <p>
+              Run the fine-tuned model on real-life user prompts like breakup guidance,
+              career confusion, and financial concerns.
+            </p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">5</div>
+          <div>
+            <h4>Deployment planning</h4>
+            <p>
+              Document how the trained model can be hosted on a VPS using vLLM for API-based inference.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- USE CASES -->
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <h2>💬 Real-Life Use Cases</h2>
+        <p>
+          Example categories used for testing the fine-tuned assistant.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon">❤️</div>
+          <h3>Relationship Guidance</h3>
+          <p>
+            Breakups, emotional confusion, compatibility concerns, and relationship healing.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="icon">💼</div>
+          <h3>Career & Job</h3>
+          <p>
+            Career confusion, job switching, growth decisions, and work-related uncertainty.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="icon">💰</div>
+          <h3>Money & Stability</h3>
+          <p>
+            Financial stress, savings issues, business decisions, and long-term stability.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="icon">💍</div>
+          <h3>Marriage Concerns</h3>
+          <p>
+            Marriage timing, family pressure, and emotional readiness-related queries.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="icon">🏠</div>
+          <h3>Family Issues</h3>
+          <p>
+            Household tension, conflicts, emotional stress, and communication imbalance.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="icon">🧘</div>
+          <h3>Stress & Anxiety</h3>
+          <p>
+            Guidance-oriented responses for users seeking calm, direction, and reassurance.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPLOYMENT -->
+  <section id="deployment">
+    <div class="container">
+      <div class="section-head">
+        <h2>🚀 Deployment with vLLM</h2>
+        <p>
+          The fine-tuned model can be served on a GPU-enabled VPS using vLLM for efficient inference.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Deployment steps</h3>
+          <ol style="padding-left: 20px; color: var(--muted);">
+            <li>Provision a GPU-enabled VPS</li>
+            <li>Install Python, PyTorch, Transformers and vLLM</li>
+            <li>Upload the fine-tuned model to the server</li>
+            <li>Start the vLLM API server</li>
+            <li>Connect your frontend / backend to the endpoint</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <h3>Example command</h3>
+          <div class="codebox" style="margin-top: 12px;">
+<pre><code>python -m vllm.entrypoints.openai.api_server \
+  --model /path/to/final_model \
+  --host 0.0.0.0 \
+  --port 8000</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FUTURE -->
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <h2>📈 Future Improvements</h2>
+        <p>
+          Next steps that can improve quality and production readiness.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>More Training Data</h3>
+          <p>
+            Add more high-quality Vedaz conversations to improve fluency, consistency and domain alignment.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Better Prompt Formatting</h3>
+          <p>
+            Standardize prompt structure and output style for stronger instruction-following behavior.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Production Deployment</h3>
+          <p>
+            Merge LoRA adapters if required, deploy behind an API, and add monitoring/logging.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTHOR -->
+  <section id="author">
+    <div class="container">
+      <div class="section-head">
+        <h2>👨‍💻 Author</h2>
+        <p>
+          Project created and documented by <b>Ankit</b> as part of the Vedaz AI Internship Assessment.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Ankit</h3>
+        <p>
+          GitHub:
+          <a href="https://github.com/itsyourankit" target="_blank" style="color: var(--accent);">
+            github.com/itsyourankit
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="glass footer-card">
+        <div>
+          <div class="highlight">Vedaz Qwen Fine-Tuning Project</div>
+          <div class="small">
+            Built for the Vedaz AI Internship Assessment using Qwen, LoRA, TRL, PEFT and Google Colab.
+          </div>
+        </div>
+
+        <div style="display:flex; gap:12px; flex-wrap: wrap;">
+          <a class="btn btn-secondary" href="https://github.com/itsyourankit/vedaz-qwen-finetuning" target="_blank">
+            Open Repository
+          </a>
+          <a class="btn btn-primary" href="#overview">
+            Back to Top
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
