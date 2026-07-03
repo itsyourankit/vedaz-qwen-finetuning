@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vedaz Qwen Fine-Tuning Project</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 950px;
+      margin: 40px auto;
+      padding: 30px;
+      background: #1e293b;
+      border-radius: 16px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    }
+    h1, h2 {
+      color: #38bdf8;
+    }
+    .tag {
+      display: inline-block;
+      background: #334155;
+      color: #93c5fd;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin: 4px;
+      font-size: 14px;
+    }
+    code, pre {
+      background: #0f172a;
+      padding: 10px;
+      border-radius: 10px;
+      display: block;
+      overflow-x: auto;
+      color: #f8fafc;
+    }
+    a {
+      color: #38bdf8;
+      text-decoration: none;
+    }
+    ul {
+      padding-left: 20px;
+    }
+    .section {
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔮 Vedaz Qwen Fine-Tuning Project</h1>
+    <p>
+      Fine-tuning a <b>Qwen/Qwen2.5</b> language model for <b>Vedaz AI</b> to provide
+      compassionate, balanced, and non-fatalistic Vedic astrology guidance.
+    </p>
+
+    <div>
+      <span class="tag">Python</span>
+      <span class="tag">Transformers</span>
+      <span class="tag">LoRA</span>
+      <span class="tag">TRL</span>
+      <span class="tag">PEFT</span>
+      <span class="tag">Google Colab</span>
+      <span class="tag">Qwen</span>
+    </div>
+
+    <div class="section">
+      <h2>📌 Project Overview</h2>
+      <p>
+        This project was built as part of the <b>Vedaz AI Internship Assessment</b>.
+        The objective was to fine-tune a Qwen/Qwen2.5 instruction model on Vedaz astrology
+        conversations and evaluate it on real-life user prompts.
+      </p>
+    </div>
+
+    <div class="section">
+      <h2>📂 Project Structure</h2>
+      <pre>
+VEDAZ-QWEN/
+├── configs/
+│   └── training_config.py
+├── dataset/
+│   └── formatted.json
+├── scripts/
+│   └── train.py
+├── outputs/
+│   └── final_model/
+├── requirements.txt
+└── README.md
+      </pre>
+    </div>
+
+    <div class="section">
+      <h2>⚙️ Training Summary</h2>
+      <ul>
+        <li><b>Base Model:</b> Qwen / Qwen2.5</li>
+        <li><b>Training Method:</b> LoRA Fine-Tuning</li>
+        <li><b>Framework:</b> Transformers + TRL + PEFT</li>
+        <li><b>Platform:</b> Google Colab</li>
+        <li><b>GPU:</b> Tesla T4</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>▶️ Run Training</h2>
+      <pre>pip install -r requirements.txt
+python -m scripts.train</pre>
+    </div>
+
+    <div class="section">
+      <h2>💬 Sample Use Cases</h2>
+      <ul>
+        <li>Relationship & breakup guidance</li>
+        <li>Career confusion</li>
+        <li>Business decisions</li>
+        <li>Marriage timing</li>
+        <li>Financial stress</li>
+        <li>Family issues</li>
+        <li>Stress & anxiety</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>🚀 Deployment</h2>
+      <p>
+        The fine-tuned model can be deployed on a GPU-enabled VPS using <b>vLLM</b>.
+      </p>
+      <pre>python -m vllm.entrypoints.openai.api_server \
+  --model /path/to/final_model \
+  --host 0.0.0.0 \
+  --port 8000</pre>
+    </div>
+
+    <div class="section">
+      <h2>👨‍💻 Author</h2>
+      <p>
+        <b>Ankit</b><br/>
+        GitHub:
+        <a href="https://github.com/itsyourankit" target="_blank">
+          github.com/itsyourankit
+        </a>
+      </p>
+    </div>
+  </div>
+</body>
+</html>
